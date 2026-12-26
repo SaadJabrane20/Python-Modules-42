@@ -64,11 +64,11 @@ class Plant:
 
     @classmethod
     def anonymous(cls) -> "Plant":
-        return Plant("Unknown plant", 0.0, 0)
+        return cls("Unknown plant", 0.0, 0)
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: int,
+    def __init__(self, name: str, height: float,
                  age: int, color: str, bloomed: bool = False) -> None:
         super().__init__(name, height, age)
         self.stats = Flower.Statistics()
@@ -105,9 +105,9 @@ class Tree(Plant):
     def __init__(self, name: str, height: int, age: int,
                  trunk_diameter: int, shading: bool = False) -> None:
         super().__init__(name, height, age)
-        self.trunk_diameter = trunk_diameter
-        self.shading = shading
-        self.stats = Tree.Statistics()
+        self.trunk_diameter: int = trunk_diameter
+        self.shading: bool = shading
+        self.stats: Tree.Statistics = Tree.Statistics()
 
     def produce_shade(self) -> None:
         self.stats.shade += 1
@@ -144,16 +144,16 @@ class Vegetable(Plant):
 
 class Seed(Flower):
     def __init__(self, name: str, height: float, age: int, color: str,
-                 bloomed: bool = False, seed: int = 0):
+                 bloomed: bool = False, seed: int = 0) -> None:
         super().__init__(name, height, age, color, bloomed)
         self.seed = seed
         self.stats = Seed.Statistics()
 
-    def bloom(self):
+    def bloom(self) -> None:
         self.seed += 42
         super().bloom()
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Seeds: {self.seed}")
 
