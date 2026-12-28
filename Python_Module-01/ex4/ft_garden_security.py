@@ -1,14 +1,14 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
-        self.name: str = name
+        self._name: str = name
         if age < 0:
             self._age = 0
-            print(f"{self.name}: Error, age can't be negative")
+            print(f"{self._name}: Error, age can't be negative")
         else:
             self._age = age
         if height < 0:
             self._height = 0.0
-            print(f"{self.name}: Error, height can't be negative")
+            print(f"{self._name}: Error, height can't be negative")
         else:
             self._height = height
 
@@ -20,7 +20,7 @@ class Plant:
 
     def set_height(self, height: float) -> None:
         if height < 0:
-            print(f"{self.name}: Error, height can't be negative")
+            print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
         else:
             self._height = height
@@ -31,7 +31,7 @@ class Plant:
 
     def set_age(self, age: int) -> None:
         if age < 0:
-            print(f"{self.name}: Error, age can't be negative")
+            print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
         else:
             self._age = age
@@ -41,7 +41,7 @@ class Plant:
         return self._age
 
     def show(self) -> None:
-        print(f"{self.name.capitalize()}: {self._height:.1f}cm, "
+        print(f"{self._name.capitalize()}: {self._height:.1f}cm, "
               f"{self._age} days old")
 
 
