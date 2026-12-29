@@ -5,7 +5,7 @@ class Plant:
         self.aged: int = aged
 
     def show(self) -> None:
-        print(f"{self.name.capitalize()}: {self.height:.1f}cm, "
+        print(f"{self.name.capitalize()}: {round(self.height, 1)}cm, "
               f"{self.aged} days old")
 
     def grow(self) -> None:
@@ -17,11 +17,11 @@ class Plant:
 
 if __name__ == "__main__":
     array = []
-    array.append(Plant("Rose", 25, 30))
-    array.append(Plant("Oak", 200, 365))
-    array.append(Plant("Cactus", 5, 90))
-    array.append(Plant("Sunflower", 80, 45))
-    array.append(Plant("Fern", 15, 120))
+    array.append(Plant("Rose", 25.0, 30))
+    array.append(Plant("Oak", 200.0, 365))
+    array.append(Plant("Cactus", 5.0, 90))
+    array.append(Plant("Sunflower", 80.0, 45))
+    array.append(Plant("Fern", 15.0, 120))
     print("=== Plant Factory Output ===")
     for i in array:
         print("Created: ", end="")

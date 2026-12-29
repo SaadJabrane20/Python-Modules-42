@@ -41,17 +41,17 @@ class Plant:
         return self._age
 
     def show(self) -> None:
-        print(f"{self._name.capitalize()}: {self._height:.1f}cm, "
+        print(f"{self._name.capitalize()}: {round(self._height, 1)}cm, "
               f"{self._age} days old")
 
 
 if __name__ == "__main__":
     print("=== Garden Security System ===")
     print("Plant created: ", end="")
-    rose = Plant("Rose", 15, 10)
+    rose = Plant("Rose", 15.0, 10)
     rose.show()
     print()
-    rose.set_height(25)
+    rose.set_height(25.0)
     rose.set_age(30)
     print()
     rose.set_height(-1)

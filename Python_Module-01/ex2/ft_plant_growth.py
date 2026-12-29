@@ -5,7 +5,7 @@ class Plant:
         self.aged: int = aged
 
     def show(self) -> None:
-        print(f"{self.name.capitalize()}: {self.height:.1f}cm, "
+        print(f"{self.name.capitalize()}: {round(self.height, 1)}cm, "
               f"{self.aged} days old")
 
     def grow(self) -> None:
@@ -16,7 +16,7 @@ class Plant:
 
 
 if __name__ == "__main__":
-    rose = Plant("Rose", 25, 30)
+    rose = Plant("Rose", 25.0, 30)
     height = rose.height
     print("=== Garden Plant Growth ===")
     rose.show()

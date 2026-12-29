@@ -41,12 +41,12 @@ class Plant:
         return self._age
 
     def show(self) -> None:
-        print(f"{self._name.capitalize()}: {self._height:.1f}cm, "
+        print(f"{self._name.capitalize()}: {round(self._height, 1)}cm, "
               f"{self._age} days old")
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: int,
+    def __init__(self, name: str, height: float,
                  age: int, color: str, bloomed: bool = False) -> None:
         super().__init__(name, height, age)
         self._color: str = color
@@ -66,8 +66,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, height: int, age: int,
-                 trunk_diameter: int, shading: bool = False) -> None:
+    def __init__(self, name: str, height: float, age: int,
+                 trunk_diameter: float, shading: bool = False) -> None:
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
         self._shading = shading
@@ -76,16 +76,16 @@ class Tree(Plant):
         if not self._shading:
             self._shading = True
         print(f"Tree {self._name.capitalize()} now produces a shade of "
-              f"{self._height:.1f}cm long "
-              f"and {self._trunk_diameter:.1f}cm wide.")
+              f"{round(self._height, 1)}cm long "
+              f"and {round(self._trunk_diameter, 1)}cm wide.")
 
     def show(self) -> None:
         super().show()
-        print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")
+        print(f" Trunk diameter: {round(self._trunk_diameter, 1)}cm")
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, height: int, age: int, harvest_season: str,
+    def __init__(self, name: str, height: float, age: int, harvest_season: str,
                  nutritional_value: int = 0) -> None:
         super().__init__(name, height, age)
         self._harvest_season: str = harvest_season
@@ -105,9 +105,9 @@ class Vegetable(Plant):
 
 
 if __name__ == "__main__":
-    rose = Flower("Rose", 15, 30, "red")
-    oak = Tree("Oak", 200, 365, 5)
-    tomato = Vegetable("Tomato", 5, 10, "April")
+    rose = Flower("Rose", 15.0, 10, "red")
+    oak = Tree("Oak", 200.0, 365, 5.0)
+    tomato = Vegetable("Tomato", 5.0, 10, "April")
     print("=== Garden Plant Types ===")
     print("=== Flower")
     rose.show()

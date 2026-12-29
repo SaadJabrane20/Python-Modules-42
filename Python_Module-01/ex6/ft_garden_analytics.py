@@ -55,7 +55,7 @@ class Plant:
 
     def show(self) -> None:
         self._stats._show_call += 1
-        print(f"{self._name.capitalize()}: {self._height:.1f}cm, "
+        print(f"{self._name.capitalize()}: {round(self._height, 1)}cm, "
               f"{self._age} days old")
 
     @staticmethod
@@ -85,7 +85,7 @@ class Flower(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f" Color: {self._color.capitalize()}")
+        print(f" Color: {self._color}")
         if not self._bloomed:
             print(f" {self._name.capitalize()} has not bloomed yet")
         else:
@@ -102,10 +102,10 @@ class Tree(Plant):
             super().display()
             print(f" {self._shade} shade")
 
-    def __init__(self, name: str, height: int, age: int,
-                 trunk_diameter: int, shading: bool = False) -> None:
+    def __init__(self, name: str, height: float, age: int,
+                 trunk_diameter: float, shading: bool = False) -> None:
         super().__init__(name, height, age)
-        self._trunk_diameter: int = trunk_diameter
+        self._trunk_diameter: float = trunk_diameter
         self._shading: bool = shading
         self._stats: Tree.Statistics = Tree.Statistics()
 
@@ -113,17 +113,17 @@ class Tree(Plant):
         self._stats._shade += 1
         if not self._shading:
             self._shading = True
-        print(f"Tree {self._name} now produces a"
-              f" shade of {self._height:.1f}cm long"
-              f" and {self._trunk_diameter:.1f}cm wide.")
+        print(f"Tree {self._name.capitalize()} now produces a"
+              f" shade of {round(self._height, 1)}cm long"
+              f" and {round(self._trunk_diameter, 1)}cm wide.")
 
     def show(self) -> None:
         super().show()
-        print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")
+        print(f" Trunk diameter: {round(self._trunk_diameter, 1)}cm")
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, height: int, age: int, harvest_season: str,
+    def __init__(self, name: str, height: float, age: int, harvest_season: str,
                  nutritional_value: int = 0) -> None:
         super().__init__(name, height, age)
         self._harvest_season: str = harvest_season
@@ -156,6 +156,10 @@ class Seed(Flower):
             self._seed += 42
         super().bloom()
 
+    def age(self):
+        self._age += 20
+        self._stats._age_calls += 1
+
     def grow(self) -> None:
         self._stats._grow_calls += 1
         self._height += 30
@@ -171,9 +175,9 @@ def display(plant: Plant) -> None:
 
 
 if __name__ == "__main__":
-    rose = Flower("rose", 15, 10, "Red")
-    oak = Tree("oak", 200, 365, 5)
-    sunflower = Seed("sunflower", 80, 45, "Yellow")
+    rose = Flower("rose", 15.0, 10, "red")
+    oak = Tree("oak", 200.0, 365, 5.0)
+    sunflower = Seed("sunflower", 80.0, 45, "yellow")
     plant = Plant.anonymous()
     print("=== Garden statistics ===")
     print("=== Check year-old")
